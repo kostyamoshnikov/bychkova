@@ -46,7 +46,7 @@ jobs:
                   "both": [
                     "/style.css",
                     "/yb-cookies.js",
-                    "/images/538788.jpg"
+                    "/images/538788.webp"
                   ],
                   "ru": [
                     "/portfolio.js"

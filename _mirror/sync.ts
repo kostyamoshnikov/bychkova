@@ -5,7 +5,7 @@ export function normalize(raw:any){
  if(raw?.format!=='yb-1')throw Error('Unknown response')
  const v=model.parse(raw.data)
  if(!v.photos.length||v.photos.some(p=>p.hidden)||!v.seo||!v.press)throw Error('Invalid public edition')
- v.photos=v.photos.map(p=>({...p,src:/^\/images\/53878[568]\.jpg$/.test(p.src)?p.src:origin+p.src}))
+ v.photos=v.photos.map(p=>({...p,src:/^\/images\/53878[568]\.jpg$/.test(p.src)?p.src.slice(0,-4)+'.webp':origin+p.src}))
  return v
 }
 export function sync(apply:(d:Portfolio)=>void){
