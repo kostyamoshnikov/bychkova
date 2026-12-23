@@ -4,7 +4,7 @@
  "type":"module",
  "scripts":{"build":"node build.mjs"},
  "dependencies":{
-  "lucide-react":"1.31.0","react":"19.2.6","react-dom":"19.2.6","scheduler":"0.27.0","zod":"3.25.76"
+  "lucide-react":"1.31.0","react":"19.2.6","react-dom":"19.2.6","scheduler":"0.27.0","zod":"4.6.7"
  },
  "devDependencies":{"rolldown":"1.0.1"}
 }
