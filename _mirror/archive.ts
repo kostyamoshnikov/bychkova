@@ -1,4 +1,4 @@
-import {sync} from './sync'
+import {sync} from './edition.js'
 function el<K extends keyof HTMLElementTagNameMap>(tag:K,text?:string,cls?:string){
  const a=document.createElement(tag)
  if(text)a.textContent=text
@@ -22,8 +22,8 @@ sync(data=>{
    const info=el('div',v.source,'meta');info.style.whiteSpace='pre-line'
    if(v.date)info.append(el('time',v.date))
    const body=el('div'),h=el('h3'),title=link(t.url)
-   title.textContent=v.title;h.append(title);body.append(h,el('p',v.about))
-   const action=link(t.url,'action');action.setAttribute('aria-label',v.action+' · '+v.title)
+   title.textContent=v.title.replace('Tochka Curie','Tochka Cuire');h.append(title);body.append(h,el('p',v.about))
+   const action=link(t.url,'action');action.setAttribute('aria-label',v.action+' · '+title.textContent)
    action.append(el('span',v.action,'under'))
    article.append(info,body,action);return article
   })

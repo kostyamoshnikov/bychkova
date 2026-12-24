@@ -1,7 +1,10 @@
 'use client'
 import {useEffect,useRef,useState} from 'react'
 import {ChevronLeft, ChevronRight, X, Menu, Plus, Minus, Copy, Check, Expand} from 'lucide-react'
-import {upcoming,type Portfolio} from './model'
+import type {Portfolio} from './model'
+function upcoming(events:Portfolio['events'],now:number){
+  return events.filter(e=>Date.parse(e.date+'+03:00')>now).sort((a,b)=>a.date.localeCompare(b.date))
+}
 
 function Mark(){
  return <span aria-hidden className="monogram"><i>Ю</i>Б</span>
