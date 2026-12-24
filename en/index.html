@@ -64,7 +64,7 @@ for(const b of all('.piece button')){
  const panel=document.getElementById(b.getAttribute('aria-controls'));
  b.onclick=()=>{panel.hidden=!panel.hidden;expand(b,!panel.hidden)}
 }
-const hero=$('.hero-shot img'),pictures=all('.collage img'),arrows=all('.hero .controls button');
+const hero=$('.hero-shot img'),arrows=all('.hero .controls button');let pictures=all('.collage img');
 let index=0;
 function show(n){index=(n+pictures.length)%pictures.length;const newPic=pictures[index];hero.src=newPic.src;hero.alt=newPic.alt;hero.style.objectPosition=newPic.style.objectPosition;$('.progress span').textContent=String(index+1).padStart(2,'0');$('.progress b').style.width=((index+1)/pictures.length*100)+'%'}
 arrows.forEach((b,k)=>b.onclick=()=>show(index+(k?1:-1)));
@@ -74,6 +74,62 @@ for(const b of all('.articles button'))b.onclick=()=>{let item=document.createEl
 $('.finish').onclick=()=>modal.close();
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
 const copy=$('.email button'),mail=$('.email a');
+const grid=$('.collage'),sample=grid.querySelector('button').cloneNode(true);
+const original=new Map(pictures.map(p=>[new URL(p.src).pathname,p.alt]));
+const dates=$('#dates > div'),empty=dates.cloneNode(true);
+let events=[],lastDates='';
+function schedule(){
+ const upcoming=events.filter(e=>Date.parse(e.date+'+03:00')>Date.now()).sort((a,b)=>a.date.localeCompare(b.date));
+ const stamp=JSON.stringify(upcoming);if(stamp===lastDates)return;lastDates=stamp;
+ if(!upcoming.length){dates.replaceChildren(...empty.cloneNode(true).childNodes);return}
+ const rows=upcoming.map(event=>{
+   const article=document.createElement('article');article.className='date';
+   const add=(tag,text)=>{const n=document.createElement(tag);n.textContent=text;article.append(n);return n};
+   const date=event.date+'+03:00';
+   add('time',new Date(date).toLocaleDateString('en-GB',{year:'numeric',month:'long',day:'numeric',timeZone:'Europe/Moscow'})+' · '+event.date.slice(11)+' MSK').dateTime=date;
+   add('h3',event.nameEn||'Upcoming performance');
+   if(event.locationEn)add('p',event.locationEn);
+   if(event.url){
+     const a=add('a','Tickets at AELITA');a.href=event.url;a.target='_blank';a.rel='noopener noreferrer';a.className='pill';a.dataset.ticket='';
+     a.onclick=e=>{if(Date.parse(date)<=Date.now()){e.preventDefault();schedule()}}
+   }
+   return article
+ });
+ dates.replaceChildren(...rows);
+}
+function applyEdition(data){
+ const active=pictures[index]?.src;
+ const nodes=data.photos.map(p=>{
+   const button=sample.cloneNode(true),img=button.querySelector('img');
+   img.src=p.src;img.style.objectPosition='50% '+p.focus+'%';
+   img.alt=p.altEn||original.get(p.src)||'Yulia Bychkova';
+   button.setAttribute('aria-label',img.alt);
+   button.onclick=()=>{const copy=img.cloneNode(true);copy.loading='eager';open(copy,'pictures',img.alt)};
+   return button
+ });
+ const current=grid.querySelector(':focus');
+ if(!current){
+  grid.replaceChildren(...nodes);pictures=all('.collage img');
+  $('.progress span:last-child').textContent=String(pictures.length).padStart(2,'0');
+  show(index===0?0:Math.max(0,pictures.findIndex(p=>p.src===active)));
+  const portrait=$('.portrait img'),p=pictures.find(v=>v.src.endsWith('/538787.jpg'))||pictures[1]||pictures[0];
+  portrait.src=p.src;portrait.alt=p.alt;
+  $('meta[property="og:image"]').content=pictures[0].src;
+ }
+ mail.textContent=data.email;
+ for(const link of all('a[href^="mailto:"]'))link.href='mailto:'+data.email+'?'+link.href.split('?').slice(1).join('?');
+ empty.querySelector('a').href=data.channel;
+ for(const a of all('a[href="https://t.me/ochenvprovincii"]')){
+  a.href=data.channel;if(a.textContent.startsWith('@'))a.textContent='@'+new URL(data.channel).pathname.slice(1)
+ }
+ events=data.events;lastDates='';schedule()
+}
+window.addEventListener('focus',schedule);setInterval(schedule,15000);
+let touch;
+$('.hero').addEventListener('touchstart',e=>{touch=e.touches[0]?.clientX},{passive:true});
+$('.hero').addEventListener('touchend',e=>{const dx=e.changedTouches[0]?.clientX-touch;if(Math.abs(dx)>55)show(index+(dx<0?1:-1));touch=undefined},{passive:true});
+
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(mail.textContent.trim());const old=copy.innerHTML;copy.textContent='✓';setTimeout(()=>copy.innerHTML=old,1800)}catch{let sel=window.getSelection(),range=document.createRange();range.selectNodeContents(mail);sel.removeAllRanges();sel.addRange(range)}};
+void import('../edition.js').then(({sync})=>sync(applyEdition)).catch(()=>{document.documentElement.dataset.portfolio='fallback'});
 })();
 </script></body></html>
