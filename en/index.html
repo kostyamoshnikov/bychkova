@@ -97,7 +97,13 @@ function schedule(){
  });
  dates.replaceChildren(...rows);
 }
+const english = [".hero-type .eyebrow", ".hero-type h1 i", ".hero-type h1 span", "#about p", ".piece h3 span", ".piece-open strong", ".piece-open p", "#journal blockquote", ".articles button small", ".articles button span", ".articles button p", "title", "meta[name=description]", "meta[property=\"og:title\"]", "meta[property=\"og:description\"]"].flatMap((selector,index)=>Array.from(document.querySelectorAll(selector),(el,n)=>({el,key:'f'+index+'_'+n,original:el.content||el.textContent})));
 function applyEdition(data){
+ for(const {el,key,original} of english){
+  const value=data.english?.[key]||original;
+  if(el.tagName==='META')el.content=value;else el.textContent=value;
+ }
+
  const active=pictures[index]?.src;
  const nodes=data.photos.map(p=>{
    const button=sample.cloneNode(true),img=button.querySelector('img');
@@ -130,6 +136,6 @@ $('.hero').addEventListener('touchstart',e=>{touch=e.touches[0]?.clientX},{passi
 $('.hero').addEventListener('touchend',e=>{const dx=e.changedTouches[0]?.clientX-touch;if(Math.abs(dx)>55)show(index+(dx<0?1:-1));touch=undefined},{passive:true});
 
 copy.onclick=async()=>{try{await navigator.clipboard.writeText(mail.textContent.trim());const old=copy.innerHTML;copy.textContent='✓';setTimeout(()=>copy.innerHTML=old,1800)}catch{let sel=window.getSelection(),range=document.createRange();range.selectNodeContents(mail);sel.removeAllRanges();sel.addRange(range)}};
-void import('../edition.js').then(({sync})=>sync(applyEdition)).catch(()=>{document.documentElement.dataset.portfolio='fallback'});
+void import('../edition.js?v=editor2').then(({sync})=>sync(applyEdition)).catch(()=>{document.documentElement.dataset.portfolio='fallback'});
 })();
 </script></body></html>
