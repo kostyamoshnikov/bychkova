@@ -144,7 +144,7 @@ export default function PortfolioView({data:d,now,mirror=false}:{data:Portfolio,
       </div>
     </div>
     <div className="end">{!mirror&&<a href="/kabinet">Программы и личный кабинет</a>}<a href="#top" aria-label="В начало"><Mark/></a><a href={d.channel} target="_blank" rel="noopener noreferrer">Telegram</a>{d.vk&&<a href={d.vk} target="_blank" rel="noopener noreferrer">ВКонтакте</a>}{d.instagram&&<a href={d.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>}<a href="https://aelita-production.ru/yulia-bychkova/" target="_blank" rel="noopener noreferrer">Юлия в «Аэлите»</a></div>
-    <p className="developer-credit">Разработка сайта — <a href="https://aelita-production.ru/" target="_blank" rel="noopener noreferrer">продюсерская компания «АЭЛИТА ПРОДАКШЕН»</a></p>
+    <p className="developer-credit">Разработка — <a href="https://orgculture.ru/" target="_blank" rel="noopener noreferrer">Организованная Культурность</a></p>
   </div></footer>
   {photo!==null&&<Sheet title="Фотогалерея" close={()=>setPhoto(null)} photo>
     <div className="full" {...swipe(view)}>
