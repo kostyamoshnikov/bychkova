@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "apps": [
     {
       "key": "Bychkova",
-      "file": "Bychkova-1.1.1.apk",
+      "file": "Bychkova-1.1.2.apk",
       "package": "ru.yuliabychkova.web",
-      "versionName": "1.1.1",
-      "versionCode": 3,
-      "bytes": 1110440,
-      "sha256": "199101137ded19f4f70371a19ad819d4796e6f38f0641ad2e6ab3a4c4cfc2132",
-      "previousFile": "Bychkova-1.1.0.apk"
+      "versionName": "1.1.2",
+      "versionCode": 4,
+      "bytes": 1126896,
+      "sha256": "3fb1f994a3a5cc3f5a0fd73a2e5a0cf5cb56b7ff702ac2c4a2b177c16ddcf08a",
+      "previousFile": "Bychkova-1.1.1.apk"
     }
   ]
 }
