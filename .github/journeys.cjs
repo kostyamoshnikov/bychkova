@@ -9,7 +9,8 @@ const api='https://yulia-bychkova-dance.devotedsnipe8.chatgpt.site/api/public-br
    const en=lang==='en',prefix=en?'/en/':'/';
    const page=await browser.newPage({viewport:{width:en?390:360,height:800},serviceWorkers:'block'});
    let metrics=false,posts=0;
-   const unexpected=[];
+   const unexpected=[],errors=[];
+   page.on('pageerror',err=>errors.push(err.message));
    await page.route('**/*',async r=>{
     const req=r.request(),url=new URL(req.url());
     if(url.hostname==='mc.yandex.ru'){metrics=true;return r.abort()}
@@ -45,6 +46,11 @@ const api='https://yulia-bychkova-dance.devotedsnipe8.chatgpt.site/api/public-br
    await form.evaluate(f=>{f.requestSubmit();f.requestSubmit()});
    await form.getByText(/web-[a-f0-9-]{36}/).waitFor();
    assert.equal(posts,1);
+   if(!en){
+     assert.equal(await q('[data-legal-links] a[href="/legal.html"]').count(),1);
+     assert.equal(await q('[data-legal-links] a[href="/legal-en.html"]').count(),1);
+   }
+   assert.deepEqual(errors,[]);
    await load('dokumenty/cookies/');
    assert.equal(metrics,false);
    const choice=q('[data-analytics-choice]');
