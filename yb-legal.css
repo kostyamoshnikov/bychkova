@@ -14,3 +14,6 @@
 .yb-cookie[hidden],[data-bot-launch][hidden]{display:none!important}
 .yb-cookie button{font:inherit;color:inherit;background:none;border:1px solid #aaa;padding:.35rem .8rem;margin:.75rem 0 0;display:block;cursor:pointer;border-radius:0}
 @media print{.yb-doc nav,.yb-cookie,.yb-use{display:none!important}.yb-doc h2{break-after:avoid}.yb-doc p{orphans:3;widows:3}}
+
+body .yb-cookie{max-height:58vh;max-height:58dvh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}
+body:has(.yb-cookie:not([hidden])) #mobile-offer{display:none!important}
