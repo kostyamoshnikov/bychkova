@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='pwa-bychkova-6',FAMILY=CACHE.slice(0,CACHE.lastIndexOf('-')+1);
+const CACHE='pwa-bychkova-7',FAMILY=CACHE.slice(0,CACHE.lastIndexOf('-')+1);
 const pages=new Set(["/", "/en/"]);
 const fixed=['/page-reader.js','/legal.html','/legal-en.html','/pwa-192.png','/pwa-512.png','/app.webmanifest','/mobile-register.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{
@@ -26,6 +26,7 @@ self.addEventListener('fetch',event=>{
   }catch{
    const previous=await (await caches.open(CACHE)).match(r);
    if(previous)return previous;
+   if(!asset && u.pathname==='/en/')return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Yulia Bychkova</title><main><h1>Yulia Bychkova</h1><p>You are offline. Reconnect and try again.</p><a href="/en/">Retry</a></main></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
    if(!asset)return new Response('<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Юлия Бычкова</title><main><h1>Юлия Бычкова</h1><p>Нет связи. Подключитесь к интернету и откройте страницу ещё раз.</p><p lang="en">You are offline. Reconnect and retry.</p><a href="/">Повторить · Retry</a></main></html>',{status:503,headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store'}});
    return Response.error()
   }
